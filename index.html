@@ -42,20 +42,38 @@ nav button{background:none;color:var(--ink);font-size:12px;line-height:1.7}
 nav button b{display:block;font-size:20px}
 nav button.sel{color:var(--main)}
 nav button[data-go=scan]{background:linear-gradient(135deg,#7c4dde,#c270c9);color:#fff;border-radius:50%;flex:0 0 66px;height:66px;margin-top:-30px;padding:0}
+svg{width:24px;height:24px;display:block;margin:auto}
+#splash{position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;color:#fff;font-size:34px;font-weight:800;background:linear-gradient(135deg,#5b2fb5,#c270c9);animation:bye .4s 1.3s forwards}
+#splash small{font-size:14px;font-weight:400}@keyframes bye{to{opacity:0;visibility:hidden}}
+.grid button{background:var(--bg);color:var(--main);font-size:14px}
+#cam{position:relative;border-radius:22px;overflow:hidden;margin:10px 0}#cam[hidden]{display:none}
+#video{width:100%;display:block;transform:scaleX(-1)}
+#cam i{position:absolute;left:18%;right:18%;top:10%;bottom:14%;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 999px rgba(30,10,60,.55)}
+#cam u{position:absolute;left:22%;right:22%;height:3px;background:#d9a6ff;box-shadow:0 0 14px #d9a6ff;animation:scan 2.2s ease-in-out infinite alternate}
+@keyframes scan{from{top:18%}to{top:78%}}
+.tips{display:flex;gap:10px;overflow-x:auto}.tips div{flex:0 0 70%;background:var(--bg);border-radius:18px;padding:14px}
+.pair{display:flex;gap:10px;text-align:center}.pair figure{margin:0;flex:1}.pair img{width:100%;aspect-ratio:3/4;object-fit:cover}
 </style>
 </head>
 <body>
+<div id="splash"><div>Glow Up<br><small>Understand Your Skin. Improve Your Glow.</small></div></div>
 <main>
-<h1>Glow Up ✨</h1>
+<h1>Glow Up</h1>
 <small>Skin care guide. Yeh medical salah nahi hai.</small>
 
-<section data-t="home" class="hero"><h2>Hello ✨</h2><p>Aaj apni skin ka khayal rakhein.</p><button data-go="scan">Skin check shuru karein</button></section>
+<section data-t="home" class="hero"><h2>Hello</h2><p>Aaj apni skin ka khayal rakhein.</p><button data-go="scan">Skin check shuru karein</button></section>
 <section data-t="home"><h2>30 din ka Glow Up</h2><div class="ring" id="ring"><b id="pct"></b></div><p id="streak" style="text-align:center"></p><div class="week" id="week"></div></section>
-<section data-t="home" class="grid"><button data-go="routine">☀️ Routine</button><button data-go="scan">📷 Selfie</button><button data-go="premium">💎 Premium</button><button data-go="profile">🔒 Privacy</button></section>
+<section data-t="home"><h2>Aaj ka routine</h2><p id="today">Abhi routine nahi bana.</p><button data-go="routine">Dekho</button></section>
+<section data-t="home"><h2>Skin tips</h2><div class="tips"><div><b>Sunscreen</b><br>Baadal wale din bhi lagao.</div><div><b>Pimples</b><br>Dabao mat, nishaan pad sakte hain.</div><div><b>Towel</b><br>Face ko ragdo nahi, halke se sukhao.</div></div></section>
+<section data-t="home" class="grid"><button data-go="routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>Routine</button><button data-go="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7"/></svg>Selfie</button><button data-go="premium"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l4 6-10 11L2 10zM2 10h20"/></svg>Premium</button><button data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c1-5 15-5 16 0"/></svg>Privacy</button></section>
 <section data-t="home"><h2>Ghar par dekhbhaal</h2><p>Halke haath se face dhona, moisturiser, roz sunscreen aur poori neend.</p><p><b>Face par nimbu, baking soda, toothpaste ya bleach mat lagao.</b></p></section>
 <section data-t="home"><h2>Doctor ko kab dikhayein</h2><p>Dard wale ya bahut pimples, infection, achanak badlav ya lambi problem ho to dermatologist se milo.</p></section>
 <section data-t="scan">
 <h2>1. Selfie (optional)</h2>
+<button id="open">Live camera kholo</button>
+<div id="cam" hidden><video id="video" autoplay playsinline muted></video><i></i><u></u></div>
+<button id="snap" hidden>Photo lo</button>
+<p><small>Ya phone se photo chuno:</small></p>
 <input type="file" id="photo" accept="image/*" capture="user">
 <img id="preview" alt="Aapki selfie" hidden>
 <p><small id="note"></small></p>
@@ -72,12 +90,13 @@ nav button[data-go=scan]{background:linear-gradient(135deg,#7c4dde,#c270c9);colo
 <button id="go">Mera routine banao</button>
 </section>
 
+<section data-t="scan"><h2>Before / After</h2><div class="pair" id="pair"></div><button id="keep">Is photo ko progress mein save karo</button><p><small id="pmsg">Photos sirf isi phone mein rehti hain. Ek jaisi roshni mein photo lo.</small></p></section>
 <section data-t="routine" id="empty">Pehle Scan tab mein routine banao.</section>
 <section data-t="routine" id="out" hidden></section>
 <section data-t="premium"><h2>Premium (jaldi aa raha hai)</h2><p>Zyada AI scans, detail report, progress comparison, advanced chat aur bina ads.</p><p><b>₹99 / mahina</b> ya <b>₹499 / saal</b></p><button disabled>Abhi uplabdh nahi</button></section>
 <section data-t="profile"><h2>Profile aur privacy</h2><p>Routine aur progress sirf isi phone mein save hote hain.</p><button id="wipe">Mera data delete karo</button></section>
 </main>
-<nav><button data-go="home"><b>🏠</b>Home</button><button data-go="routine"><b>📋</b>Routine</button><button data-go="scan"><b>📷</b></button><button data-go="premium"><b>💎</b>Premium</button><button data-go="profile"><b>👤</b>Profile</button></nav>
+<nav><button data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>Routine</button><button data-go="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7"/></svg></button><button data-go="premium"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l4 6-10 11L2 10zM2 10h20"/></svg>Premium</button><button data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c1-5 15-5 16 0"/></svg>Profile</button></nav>
 <script>
 // Asli AI ke liye apne server ka URL yahan daalo. API key kabhi app mein mat rakho.
 const API_URL='';
@@ -151,10 +170,26 @@ try{
 function days(){try{return JSON.parse(localStorage.getItem('glowDays'))||[]}catch(e){return []}}
 function streak(){const d=days(),n=Math.min(d.length,30);$('streak').textContent=n+'/30 din poore';$('pct').textContent=Math.round(n/30*100)+'%';$('ring').style.setProperty('--p',n/30*100);
 $('week').innerHTML=[6,5,4,3,2,1,0].map(k=>{const x=new Date();x.setDate(x.getDate()-k);return '<span>'+x.toLocaleDateString('en',{weekday:'narrow'})+'<i class="'+(d.includes(x.toDateString())?'on':'')+'"></i></span>'}).join('')}
-function tab(t){document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('off',e.dataset.t!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('sel',b.dataset.go===t));scrollTo(0,0)}
+function tab(t){if(t!=='scan')stopCam();if(t==='home')today();document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('off',e.dataset.t!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('sel',b.dataset.go===t));scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
-$('wipe').onclick=()=>{if($('wipe').dataset.sure){try{['glowSkin','glowDone','glowDays'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}else{$('wipe').dataset.sure=1;$('wipe').textContent='Pakka? Dobara dabao'}};
-streak();tab('home');
+$('wipe').onclick=()=>{if($('wipe').dataset.sure){try{['glowSkin','glowDone','glowDays','glowPhotos'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}else{$('wipe').dataset.sure=1;$('wipe').textContent='Pakka? Dobara dabao'}};
+let stream=null,want=false;
+function stopCam(){want=false;if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;$('cam').hidden=$('snap').hidden=true;$('open').hidden=false}
+$('open').onclick=async()=>{want=true;$('open').disabled=true;
+  try{const m=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
+    if(!want){m.getTracks().forEach(x=>x.stop())}else{stream=m;$('video').srcObject=m;$('cam').hidden=$('snap').hidden=false;$('open').hidden=true}
+  }catch(e){$('note').textContent='Camera nahi khula. Permission do ya neeche se photo chuno.'}
+  $('open').disabled=false};
+$('snap').onclick=()=>{const v=$('video');if(!v.videoWidth)return;const k=Math.min(1,800/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);image=c.toDataURL('image/jpeg',.8);$('preview').src=image;$('preview').hidden=false;stopCam()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
+function photos(){try{return JSON.parse(localStorage.getItem('glowPhotos'))||[]}catch(e){return []}}
+function pair(){const p=photos();$('pair').innerHTML=p.map((x,i)=>`<figure><img src="${x.src}" alt=""><small>${i?'Ab':'Pehle'}: ${x.day}</small></figure>`).join('')}
+$('keep').onclick=()=>{if(!image){$('pmsg').textContent='Pehle selfie lo.';return}
+  const img=new Image();img.onload=()=>{const k=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const p=photos(),n={src:c.toDataURL('image/jpeg',.7),day:new Date().toLocaleDateString('en-IN')};
+    try{localStorage.setItem('glowPhotos',JSON.stringify(p.length?[p[0],n]:[n]));$('pmsg').textContent='Save ho gayi.'}catch(e){$('pmsg').textContent='Save nahi ho payi.'}pair()};img.src=image};
+function today(){const a=$('out').querySelectorAll('input');if(a.length)$('today').textContent=[...a].filter(i=>i.checked).length+' / '+a.length+' step poore'}
+pair();streak();tab('home');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
